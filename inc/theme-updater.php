@@ -105,7 +105,7 @@ function power_equipment_leads_match_upload_folder( $source, $remote_source, $up
 			'Name' => 'Theme Name',
 		)
 	);
-	if ( 'Torque - LG1' !== $headers['Name'] ) {
+	if ( 'TargetWeb - Torque' !== $headers['Name'] ) {
 		return $source;
 	}
 

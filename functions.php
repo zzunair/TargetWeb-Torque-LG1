@@ -1,6 +1,6 @@
 <?php
 /**
- * Torque - LG1 functions and definitions
+ * TargetWeb - Torque functions and definitions
  *
  * @link https://developer.wordpress.org/themes/basics/theme-functions/
  *
@@ -9,7 +9,7 @@
 
 if ( ! defined( '_S_VERSION' ) ) {
 	// Replace the version number of the theme on each release.
-	define( '_S_VERSION', '1.0.0' );
+	define( '_S_VERSION', '1.0.1' );
 }
 
 if ( ! function_exists( 'tw_main_menu_args' ) ) {
@@ -24,7 +24,6 @@ if ( ! function_exists( 'tw_main_menu_args' ) ) {
 		return $args;
 	}
 }
-}
 
 /**
  * Sets up theme defaults and registers support for various WordPress features.
@@ -37,7 +36,7 @@ function power_equipment_leads_setup() {
 	/*
 		* Make theme available for translation.
 		* Translations can be filed in the /languages/ directory.
-		* If you're building a theme based on Torque - LG1, use a find and replace
+		* If you're building a theme based on TargetWeb - Torque, use a find and replace
 		* to change 'power-equipment-leads' to the name of your theme in all the template files.
 		*/
 	load_theme_textdomain( 'power-equipment-leads', get_template_directory() . '/languages' );
@@ -277,12 +276,45 @@ if ( defined( 'JETPACK__VERSION' ) ) {
 /**
  * TargetCRM widget. Prints only when a client ID is saved.
  */
+function power_equipment_leads_targetcrm_environments() {
+	return array(
+		'qa'         => array(
+			'label' => 'QA',
+			'url'   => 'https://targetcrmqa.z19.web.core.windows.net/widget.js',
+		),
+		'staging'    => array(
+			'label' => 'Staging',
+			'url'   => 'https://targetcrmstaging.z19.web.core.windows.net/widget.js',
+		),
+		'production' => array(
+			'label' => 'Production',
+			'url'   => 'https://app.constellationdealer.com/widget.js',
+		),
+	);
+}
+
+function power_equipment_leads_targetcrm_environment_choices() {
+	$choices = array();
+	foreach ( power_equipment_leads_targetcrm_environments() as $key => $env ) {
+		$choices[ $key ] = $env['label'];
+	}
+	return $choices;
+}
+
+function power_equipment_leads_sanitize_targetcrm_environment( $value ) {
+	$value = sanitize_key( $value );
+	$envs  = power_equipment_leads_targetcrm_environments();
+	return isset( $envs[ $value ] ) ? $value : 'production';
+}
+
 function power_equipment_leads_targetcrm_widget() {
 	$client_id = sanitize_text_field( (string) get_theme_mod( 'targetcrm_client_id', '' ) );
 	if ( '' === $client_id ) {
 		return;
 	}
-	echo '<script src="https://app.constellationdealer.com/widget.js" id="target-crm-widget" data-client-id="' . esc_attr( $client_id ) . '" defer></script>' . "\n";
+	$envs = power_equipment_leads_targetcrm_environments();
+	$env  = power_equipment_leads_sanitize_targetcrm_environment( get_theme_mod( 'targetcrm_environment', 'production' ) );
+	echo '<script src="' . esc_url( $envs[ $env ]['url'] ) . '" id="target-crm-widget" data-client-id="' . esc_attr( $client_id ) . '" defer></script>' . "\n";
 }
 add_action( 'wp_head', 'power_equipment_leads_targetcrm_widget', 20 );
 
