@@ -189,6 +189,23 @@ function power_equipment_leads_targetcrm_customize_register( $wp_customize ) {
 		)
 	);
 	$wp_customize->add_setting(
+		'targetcrm_environment',
+		array(
+			'default'           => 'production',
+			'sanitize_callback' => 'power_equipment_leads_sanitize_targetcrm_environment',
+		)
+	);
+	$wp_customize->add_control(
+		'targetcrm_environment',
+		array(
+			'label'       => esc_html__( 'TargetCRM environment', 'power-equipment-leads' ),
+			'description' => esc_html__( 'Chooses which widget script is loaded.', 'power-equipment-leads' ),
+			'section'     => 'pel_targetcrm',
+			'type'        => 'select',
+			'choices'     => power_equipment_leads_targetcrm_environment_choices(),
+		)
+	);
+	$wp_customize->add_setting(
 		'targetcrm_client_id',
 		array(
 			'default'           => '',

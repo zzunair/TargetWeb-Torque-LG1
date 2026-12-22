@@ -8,7 +8,7 @@ Theme Name: Torque-C
 Theme URI: https://github.com/zzunair/Lead-Gen-1
 Author: TargetWeb
 Author URI: https://targetweb.com
-Description: Dealer child theme for Torque. Header, footer, and homepage sections placed in this folder replace LG1. The shop, homepage, and assets stay in the parent.
+Description: Dealer child theme for Torque. Header, footer, and homepage sections placed in this folder replace the parent theme. The shop, homepage, and assets stay in the parent.
 Template: LG1 - Torque
 Version: 1.0.0
 Requires at least: 5.0
@@ -16,4 +16,4 @@ Requires PHP: 7.4
 Text Domain: power-equipment-leads
 */
 
-/* Dealer-only CSS goes below. LG1 - Torque supplies the base styles. */
+/* Dealer-only CSS goes below. TargetWeb - Torque supplies the base styles. */
