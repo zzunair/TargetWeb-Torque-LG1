@@ -9,7 +9,7 @@
 
 if ( ! defined( '_S_VERSION' ) ) {
 	// Replace the version number of the theme on each release.
-	define( '_S_VERSION', '1.0.1' );
+	define( '_S_VERSION', '1.0.2' );
 }
 
 if ( ! function_exists( 'tw_main_menu_args' ) ) {
@@ -317,4 +317,6 @@ function power_equipment_leads_targetcrm_widget() {
 	echo '<script src="' . esc_url( $envs[ $env ]['url'] ) . '" id="target-crm-widget" data-client-id="' . esc_attr( $client_id ) . '" defer></script>' . "\n";
 }
 add_action( 'wp_head', 'power_equipment_leads_targetcrm_widget', 20 );
+
+require_once get_template_directory() . '/inc/required-plugins.php';
 
